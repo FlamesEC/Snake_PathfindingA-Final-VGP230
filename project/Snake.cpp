@@ -68,6 +68,13 @@ void Snake::Main()
 		return;
 	}
 
+
+	if (SHY::AudioManager::LoadAudio() != 0)
+	{
+		std::cout << "# SHY -- AUDIO LOAD FAILED.\n";
+		return;
+	}
+
 	Start();
 
 	while (!WindowShouldClose())
@@ -91,6 +98,8 @@ void Snake::Main()
 		SHY::RenderableObject::RenderAll();
 
 		EndDrawing();
+
+		SHY::AudioManager::UpdateAudio();
 	}
 }
 
@@ -115,6 +124,8 @@ void Snake::Start()
 	float timerY = WINDOW_SIZE_Y / 2 + (gameScreenHeight / 2) - (TIMER_HEIGHT / 2);
 
 	peepObject = new SHY::LinkedGraphicObject({ timerX + (TIMER_WIDTH / 2) + (TIMER_WIDTH / 9) - (PEEP_SIZE / 2), timerY - PEEP_SIZE, PEEP_SIZE, PEEP_SIZE}, SHY::GraphicManager::GetGraphicObject("peep_play"));
+	
+	SHY::AudioManager::PlayMusic("mus_mercury");
 
 	RestartGame();
 }
@@ -126,7 +137,10 @@ void Snake::Update()
 	if (IsKeyPressed(KEY_LEFT_SHIFT))
 	{
 		if (secondsForAIRemaining <= 0)
+		{
 			peepObject->changeAnimation(1, true);
+			SHY::AudioManager::PlaySFX("sfx_floor");
+		}
 
 		secondsForAIRemaining = SECONDS_FOR_AI;
 	}
@@ -151,7 +165,10 @@ void Snake::Update()
 	{
 		secondsForAIRemaining -= GetFrameTime();
 		if (secondsForAIRemaining <= 0)
+		{
 			peepObject->changeAnimation(2, true);
+			SHY::AudioManager::PlaySFX("sfx_floor");
+		}
 	}
 
 	if (!(direction.x == 0 && direction.y == 0) && aiController.tilesInPath.size() > 0)
@@ -162,6 +179,7 @@ void Snake::Update()
 		{
 			if (!MovePlayer())
 			{
+				SHY::AudioManager::PlaySFX("sfx_damage");
 				RestartGame();
 				break;
 			}
@@ -226,7 +244,10 @@ void Snake::Update()
 		else
 		{
 			if (aiFruit == nullptr)
+			{
 				aiFruit = GetRandomEmptyTile();
+				SHY::AudioManager::PlaySFX("sfx_hp");
+			}
 
 			if (aiFruit != nullptr)
 			{
@@ -332,7 +353,10 @@ void Snake::RestartGame()
 	aiController.CreatePath(fruit);
 
 	if (secondsForAIRemaining > 0)
+	{
 		peepObject->changeAnimation(2, true);
+		SHY::AudioManager::PlaySFX("sfx_floor");
+	}
 
 	secondsForAIRemaining = 0;
 
@@ -374,6 +398,7 @@ bool Snake::MovePlayer()
 		secondsForAIRemaining = SECONDS_FOR_AI;
 		peepObject->changeAnimation(1, true);
 		ResetAIFruit();
+		SHY::AudioManager::PlaySFX("sfx_floor");
 	}
 
 	if (newHead != fruit)
@@ -382,6 +407,7 @@ bool Snake::MovePlayer()
 	fruit = GetRandomEmptyTile();
 	body.push_back(LerpPiece(oldBody));
 	aiController.CreatePath(fruit);
+	SHY::AudioManager::PlaySFX("sfx_tile");
 
 	return true;
 }

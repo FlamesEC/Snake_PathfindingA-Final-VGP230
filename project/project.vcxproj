@@ -139,10 +139,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="AUDIO.h" />
     <ClInclude Include="SHY.h" />
     <ClInclude Include="Snake.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AUDIO.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="SHY.cpp" />
     <ClCompile Include="Snake.cpp" />

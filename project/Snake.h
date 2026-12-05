@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SHY.h"
+#include "AUDIO.h"
 #include "rlgl.h"
 
 #include <iostream>
@@ -30,7 +31,7 @@ using namespace std;
 
 #define TARGET_DISTANCE_H_COST_MULTIPLIER 64
 
-#define WINDOW_SIZE_X 1400
+#define WINDOW_SIZE_X 1920
 #define WINDOW_SIZE_Y 1000
 
 #define TIMER_WIDTH 200
