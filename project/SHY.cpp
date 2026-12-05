@@ -14,6 +14,7 @@ int GraphicManager::LoadGraphics()
     LoadAllTexturesInDirectory("data/resources/textures");
     if (LoadAllAnimationsInDirectory("data/resources/animations") != 0)
         return -1;
+
     std::cout << "--------------------------------\n";
     
     return 0;
@@ -188,6 +189,14 @@ Texture2D* SHY::GraphicManager::GetTexture(std::string name)
     return nullptr;
 }
 
+GraphicObject* SHY::GraphicManager::GetGraphicObject(std::string name)
+{
+    if (_graphicObjects.contains(name))
+        return &_graphicObjects[name];
+
+    return nullptr;
+}
+
 UpdateableObject::UpdateableObject() { _objects.push_back(this); }
 
 UpdateableObject::~UpdateableObject() 
@@ -315,7 +324,7 @@ void RenderableObject::Render() {}
 
         animations[index].isDone = false;
         animations[index].currentFrameIndex = 0;
-        animations[index].lastTimeMarker = (int)GetTime();
+        animations[index].lastTimeMarker = GetTime();
         currentAnimationIndex = index;
     }
 
@@ -346,7 +355,7 @@ void RenderableObject::Render() {}
     {
         isDone = false;
         currentFrameIndex = 0;
-        lastTimeMarker = (int)GetTime();
+        lastTimeMarker = GetTime();
     }
 
     void LinkedGraphicObject::setTargetGraphic(GraphicObject* tar)
@@ -372,11 +381,12 @@ void RenderableObject::Render() {}
         if (target->animations.size() <= 0)
             return;
 
-        if (target == nullptr || isDone || (int)GetTime() < (lastTimeMarker)+(((float)1 / (float)target->animations[currentAnimationIndex].fps) * 1000))
+        if (target == nullptr || isDone || GetTime() < lastTimeMarker + ((float)1 / (float)target->animations[currentAnimationIndex].fps))
             return;
 
         currentFrameIndex++;
-        lastTimeMarker = (int)GetTime();
+        lastTimeMarker = GetTime();
+
         if (currentFrameIndex >= target->animations[currentAnimationIndex].frames.size())
         {
             if (target->animations[currentAnimationIndex].loops)
@@ -400,6 +410,7 @@ void RenderableObject::Render() {}
     void LinkedGraphicObject::Render()
     {
         checkFrameNext();
+
         if (ownTexture != nullptr)
             DrawTexturePro(*ownTexture, target->animations[currentAnimationIndex].frames[currentFrameIndex].rect, pos, {0, 0}, 0, WHITE);
         else

@@ -15,7 +15,7 @@
 using namespace std;
 
 #define TILE_SIZE 64
-#define TILES_PER_SECOND 6
+#define TILES_PER_SECOND 6.0f
 
 #define TILE_DEBUG_BLEED 4
 #define TILE_DEBUG_TEXT_SIZE (TILE_SIZE / 4)
@@ -39,6 +39,8 @@ using namespace std;
 
 #define BOBBY_BLUE Color{ 102, 108, 189, 255 }
 #define SECONDS_FOR_AI 10.99f
+
+#define PEEP_SIZE (48 * 5)
 
 struct Piece
 {
@@ -157,6 +159,8 @@ public:
 	Piece* fruit;
 	Piece* aiFruit;
 	float secondsForNextAIFruit = 10;
+
+	SHY::LinkedGraphicObject* peepObject;
 
 	SnakeAI aiController;
 

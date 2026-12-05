@@ -17,7 +17,6 @@
 
 namespace SHY
 {
-
 	class UpdateableObject
 	{
 	private:
@@ -67,7 +66,7 @@ namespace SHY
 		std::vector<Frame> frames;
 		float fps = 2;
 		int currentFrameIndex = 0;
-		int lastTimeMarker = 0;
+		float lastTimeMarker = 0;
 		int connectedAnimation = -1;
 		bool loops = false;
 		bool isDone = false;
@@ -99,7 +98,7 @@ namespace SHY
 		Texture2D* ownTexture = nullptr;
 		int currentAnimationIndex = 0;
 		int currentFrameIndex = 0;
-		int lastTimeMarker = 0;
+		float lastTimeMarker = 0;
 		int isDone = false;
 
 		LinkedGraphicObject() = default;
@@ -122,6 +121,7 @@ namespace SHY
 		static int LoadAllAnimationsInDirectory(std::string path);
 		static int LoadAnimationsFromFile(const char* filename, GraphicObject* object);
 		static Texture2D* GetTexture(std::string name);
+		static GraphicObject* GetGraphicObject(std::string name);
 	};
 
 	// Lerp function, I dont know if the math library has it but I have it so.

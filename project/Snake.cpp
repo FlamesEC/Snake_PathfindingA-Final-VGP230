@@ -87,6 +87,9 @@ void Snake::Main()
 			Vector2 { game.texture.width / 2.0f, game.texture.height / 2.0f }, 0, WHITE);
 		OuterUpdate();
 
+		SHY::UpdateableObject::UpdateAll();
+		SHY::RenderableObject::RenderAll();
+
 		EndDrawing();
 	}
 }
@@ -108,6 +111,11 @@ void Snake::Start()
 
 	aiController = SnakeAI(this);
 
+	float timerX = WINDOW_SIZE_X / 2 + (gameScreenWidth / 2) - (TIMER_WIDTH / 2);
+	float timerY = WINDOW_SIZE_Y / 2 + (gameScreenHeight / 2) - (TIMER_HEIGHT / 2);
+
+	peepObject = new SHY::LinkedGraphicObject({ timerX + (TIMER_WIDTH / 2) + (TIMER_WIDTH / 9) - (PEEP_SIZE / 2), timerY - PEEP_SIZE, PEEP_SIZE, PEEP_SIZE}, SHY::GraphicManager::GetGraphicObject("peep_play"));
+
 	RestartGame();
 }
 
@@ -116,7 +124,12 @@ void Snake::Update()
 	if (IsKeyPressed(KEY_SPACE))
 		debugEnabled = !debugEnabled;
 	if (IsKeyPressed(KEY_LEFT_SHIFT))
+	{
+		if (secondsForAIRemaining <= 0)
+			peepObject->changeAnimation(1, true);
+
 		secondsForAIRemaining = SECONDS_FOR_AI;
+	}
 
 	Vector2 currentDirection = direction;
 	if (secondsForAIRemaining <= 0)
@@ -135,7 +148,11 @@ void Snake::Update()
 	}
 
 	if (secondsForAIRemaining > 0)
+	{
 		secondsForAIRemaining -= GetFrameTime();
+		if (secondsForAIRemaining <= 0)
+			peepObject->changeAnimation(2, true);
+	}
 
 	if (!(direction.x == 0 && direction.y == 0) && aiController.tilesInPath.size() > 0)
 	{
@@ -187,23 +204,6 @@ void Snake::Update()
 		
 		if (i > 0)
 		{
-			/*
-			Rectangle origin = body[i].GetCurrentRect();
-			Rectangle destiny = body[i - 1].GetCurrentRect();
-
-			Vector2 points[] = {
-				{origin.x + origin.width, origin.y},
-				{destiny.x + destiny.width, destiny.y},
-				{destiny.x + destiny.width, destiny.y + destiny.height},
-				{destiny.x, destiny.y + destiny.height},
-				{origin.x, origin.y + origin.height},
-				{origin.x, origin.y},
-				{origin.x + origin.width, origin.y}
-			};
-
-			DrawTriangleFan({}, 7, (secondsForAIRemaining > 0 ? (Color{ 61, 64, 103, 255 }) : DARKGREEN));
-			*/
-
 			Piece* p = body[i].p;
 			Color old = p->color;
 			p->color = (secondsForAIRemaining > 0 ? (Color{ 61, 64, 103, 255 }) : DARKGREEN);
@@ -331,6 +331,9 @@ void Snake::RestartGame()
 	aiController.CreateHotzones(HOTZONE_AMOUNT);
 	aiController.CreatePath(fruit);
 
+	if (secondsForAIRemaining > 0)
+		peepObject->changeAnimation(2, true);
+
 	secondsForAIRemaining = 0;
 
 	ResetAIFruit();
@@ -369,6 +372,7 @@ bool Snake::MovePlayer()
 	if (newHead == aiFruit)
 	{
 		secondsForAIRemaining = SECONDS_FOR_AI;
+		peepObject->changeAnimation(1, true);
 		ResetAIFruit();
 	}
 
@@ -578,7 +582,7 @@ void SnakeAI::CreateLongestPath(Piece* targetTile)
 		currentNode = openNodes.top();
 	}
 
-	std::cout << "## LONGES PATH SUCCEEDED. ---- \n";
+	std::cout << "## LONGEST PATH SUCCEEDED. ---- \n";
 
 	while (currentNode != nullptr)
 	{
