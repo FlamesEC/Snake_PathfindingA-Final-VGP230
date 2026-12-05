@@ -1,7 +1,6 @@
 #pragma once
 
-#include <raylib.h>
-#include <raymath.h>
+#include "SHY.h"
 #include "rlgl.h"
 
 #include <iostream>

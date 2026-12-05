@@ -56,13 +56,17 @@ void Snake::Main()
 
 	SetConfigFlags(FLAG_WINDOW_UNDECORATED | FLAG_WINDOW_TRANSPARENT);
 
-	std::cout << "Before InitWindow\n";
 	InitWindow(WINDOW_SIZE_X, WINDOW_SIZE_Y, "SNAKE");
-	std::cout << "After InitWindow\n";
 
 	RenderTexture2D game = LoadRenderTexture(gameScreenWidth, gameScreenHeight);
 
 	SetTargetFPS(60);
+
+	if (SHY::GraphicManager::LoadGraphics() != 0)
+	{
+		std::cout << "# SHY -- GRAPHIC LOAD FAILED.\n";
+		return;
+	}
 
 	Start();
 
