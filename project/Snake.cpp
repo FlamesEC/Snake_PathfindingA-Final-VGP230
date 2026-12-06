@@ -502,6 +502,9 @@ void SnakeAI::CreatePath(Piece* targetTile)
 
 			float tempCost = currentNode->gCost + temp->fCost + ((Vector2Distance(destiny, game->GetIndexFromTile(target->piece)) / TILE_SIZE) * TARGET_DISTANCE_H_COST_MULTIPLIER) + hModifier;
 
+			if (game->aiFruit != nullptr && game->aiFruit == GetPieceFromNode(temp))
+				tempCost = currentNode->gCost + 1;
+
 			if (temp == target)
 				tempCost = 0;
 
