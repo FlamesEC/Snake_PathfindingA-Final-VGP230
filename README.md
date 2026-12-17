@@ -1,10 +1,22 @@
 # Snake
 
-This is a project made in raylib that showcases a greedy pathfinding algorithm. Was made with the purpose of trying to achieve pathfinding without any general pathfinding algorithms.
+This is a project made in raylib showcasing A* in a constantly-changing environment through the game of Snake.
 
-![snake gif](resources/snake.gif)
+![snake a* gif](resources/snake_ai.gif)
+![snake player gif](resources/snake_base.gif)
+
+## FEATURES:
+
+* MOVEMENT: Move around the board, attempt to get as many "fruits" as possible.
+* POWERUP: Grabbing the "blue" fruit will lead to an A*-based controller to take over your gameplay for 10 seconds!
+* A* VIEW: A Debug Overlay that showcases the A* Controller's thought in real time.
+* HOTZONES: Randomized Areas that A* will try and avoid up until it can't, even if they arent exactly lethal to the snake.
 
 ## KEYBINDS:
 
 * WASD: Move Snake.
-* SPACE: Toggle Snake Debug Path.
+* SPACE: Toggle A* View.
+
+## 
+
+*( Mercury.wav by SketchyLogic - Sourced from OpenGameArt.org under the Public Domain )*
