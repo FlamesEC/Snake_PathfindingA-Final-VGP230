@@ -134,7 +134,7 @@ void Snake::Update()
 {
 	if (IsKeyPressed(KEY_SPACE))
 		debugEnabled = !debugEnabled;
-	if (IsKeyPressed(KEY_LEFT_SHIFT))
+	if (IsKeyPressed(KEY_LEFT_SHIFT) && DEV_MODE)
 	{
 		if (secondsForAIRemaining <= 0)
 		{
@@ -320,10 +320,21 @@ void Snake::OuterUpdate()
 			BORDER_SIZE,
 			BLACK);
 
+	float x = WINDOW_SIZE_X / 2 - (gameScreenWidth / 2) - (SCORE_WIDTH / 2);
+	float y = WINDOW_SIZE_Y / 2 + (gameScreenHeight / 2) - (SCORE_HEIGHT / 2);
+
+	DrawRectangle(x, y, SCORE_WIDTH, SCORE_HEIGHT, BLACK);
+	DrawRectangleLinesEx(Rectangle{ x, y, SCORE_WIDTH, SCORE_HEIGHT }, BORDER_SIZE * 3, BOBBY_BLUE);
+	DrawRectangleLinesEx(Rectangle{ x, y, SCORE_WIDTH, SCORE_HEIGHT }, BORDER_SIZE * 2, BLACK);
+	DrawRectangleLinesEx(Rectangle{ x, y, SCORE_WIDTH, SCORE_HEIGHT }, BORDER_SIZE, BOBBY_BLUE);
+
+	string score = std::to_string(body.size() - 1);
+	DrawText(score.c_str(), x + (SCORE_WIDTH / 2) - (MeasureText(score.c_str(), 48) / 2), y + (SCORE_HEIGHT / 2) - (24), 48, RED);
+
 	if (secondsForAIRemaining > 0)
 	{
-		float x = WINDOW_SIZE_X / 2 + (gameScreenWidth / 2) - (TIMER_WIDTH / 2);
-		float y = WINDOW_SIZE_Y / 2 + (gameScreenHeight / 2) - (TIMER_HEIGHT / 2);
+		x = WINDOW_SIZE_X / 2 + (gameScreenWidth / 2) - (TIMER_WIDTH / 2);
+		y = WINDOW_SIZE_Y / 2 + (gameScreenHeight / 2) - (TIMER_HEIGHT / 2);
 
 		DrawRectangle(x, y, TIMER_WIDTH, TIMER_HEIGHT, BLACK);
 		DrawRectangleLinesEx(Rectangle{ x, y, TIMER_WIDTH, TIMER_HEIGHT }, BORDER_SIZE * 3, BOBBY_BLUE);

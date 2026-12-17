@@ -13,6 +13,8 @@
 #include <queue>
 #include <unordered_map>
 
+#define DEV_MODE false
+
 using namespace std;
 
 #define TILE_SIZE 64
@@ -33,6 +35,9 @@ using namespace std;
 
 #define WINDOW_SIZE_X 1920
 #define WINDOW_SIZE_Y 1000
+
+#define SCORE_WIDTH 100
+#define SCORE_HEIGHT 100
 
 #define TIMER_WIDTH 200
 #define TIMER_HEIGHT 100
