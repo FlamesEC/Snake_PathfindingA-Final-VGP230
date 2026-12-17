@@ -18,12 +18,13 @@
 using namespace std;
 
 #define TILE_SIZE 64
-#define TILES_PER_SECOND 6.0f
+#define TILES_PER_SECOND 4.0f
 
 #define TILE_DEBUG_BLEED 4
 #define TILE_DEBUG_TEXT_SIZE (TILE_SIZE / 4)
 
 #define BORDER_SIZE 4
+#define PLAYER_BORDER_SIZE (3 * (TILE_SIZE / 64))
 
 #define HOTZONE_TILE_LENGTH 5
 #define HOTZONE_AMOUNT 2
@@ -43,6 +44,7 @@ using namespace std;
 #define TIMER_HEIGHT 100
 #define TIMER_BLEED (TIMER_HEIGHT / 2)
 
+#define PLAYER_OUTLINE_COLOR BLACK
 #define BOBBY_BLUE Color{ 102, 108, 189, 255 }
 #define SECONDS_FOR_AI 10.99f
 
@@ -57,6 +59,14 @@ struct Piece
 	void Draw()
 	{
 		DrawRectangleV(position, size, color);
+	}
+
+	void DrawOutline()
+	{
+		if (PLAYER_BORDER_SIZE <= 0)
+			return;
+
+		DrawRectangleV(position - Vector2{ PLAYER_BORDER_SIZE, PLAYER_BORDER_SIZE }, size + Vector2{PLAYER_BORDER_SIZE * 2, PLAYER_BORDER_SIZE * 2}, PLAYER_OUTLINE_COLOR);
 	}
 };
 
@@ -115,6 +125,14 @@ struct LerpPiece
 	void Draw()
 	{
 		DrawRectangleV(Vector2Lerp(start, p->position, factor), p->size, c);
+	}
+
+	void DrawOutline()
+	{
+		if (PLAYER_BORDER_SIZE <= 0)
+			return;
+
+		DrawRectangleV(Vector2Lerp(start, p->position, factor) - Vector2{ PLAYER_BORDER_SIZE, PLAYER_BORDER_SIZE }, p->size + Vector2{ PLAYER_BORDER_SIZE * 2, PLAYER_BORDER_SIZE * 2 }, PLAYER_OUTLINE_COLOR);
 	}
 };
 
@@ -178,6 +196,7 @@ public:
 	Vector2 direction = { 0, 0 };
 	float secondsForAIRemaining = 0;
 
+	int gridPieceAmount = 0;
 	bool debugEnabled = false;
 
 	void Main();

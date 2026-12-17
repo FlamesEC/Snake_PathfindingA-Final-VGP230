@@ -106,6 +106,9 @@ void Snake::Main()
 void Snake::Start()
 {
 	grid.reserve(gameScreenWidth / TILE_SIZE);
+
+	gridPieceAmount = (gameScreenWidth / TILE_SIZE) * (gameScreenHeight / TILE_SIZE);
+
 	for (int i = 0; i < gameScreenWidth / TILE_SIZE; i++)
 	{
 		grid.push_back(std::vector<Piece>());
@@ -184,6 +187,13 @@ void Snake::Update()
 				break;
 			}
 
+			if (body.size() >= gridPieceAmount)
+			{
+				SHY::AudioManager::PlaySFX("sfx_floor");
+				RestartGame();
+				break;
+			}
+
 			timeSinceLastMove -= 1.0f / TILES_PER_SECOND;
 
 			if (secondsForAIRemaining > 0 && aiController.tilesInPath.size() > 1)
@@ -216,24 +226,9 @@ void Snake::Update()
 		}
 	}
 
-	for (int i = body.size() - 1; i >= 0; i--)
-	{
-		body[i].c = &body[i] == &body[0] ? (secondsForAIRemaining > 0 ? BOBBY_BLUE : GREEN) : (secondsForAIRemaining > 0 ? (Color{61, 64, 103, 255}) : DARKGREEN);
-		
-		if (i > 0)
-		{
-			Piece* p = body[i].p;
-			Color old = p->color;
-			p->color = (secondsForAIRemaining > 0 ? (Color{ 61, 64, 103, 255 }) : DARKGREEN);
-			p->Draw();
-			p->color = old;
-		}
-
-		body[i].Draw();
-	}
-
 	Color oldFruitColor = fruit->color;
 	fruit->color = GOLD;
+	fruit->DrawOutline();
 	fruit->Draw();
 	fruit->color = oldFruitColor;
 
@@ -253,10 +248,35 @@ void Snake::Update()
 			{
 				Color oldAIFruitColor = aiFruit->color;
 				aiFruit->color = SKYBLUE;
+				aiFruit->DrawOutline();
 				aiFruit->Draw();
 				aiFruit->color = oldAIFruitColor;
 			}
 		}
+	}
+
+	for (LerpPiece& l : body)
+	{
+		l.DrawOutline();
+
+		if (&l != &body[0])
+			l.p->DrawOutline();
+	}
+
+	for (int i = body.size() - 1; i >= 0; i--)
+	{
+		body[i].c = &body[i] == &body[0] ? (secondsForAIRemaining > 0 ? BOBBY_BLUE : GREEN) : (secondsForAIRemaining > 0 ? (Color{ 61, 64, 103, 255 }) : DARKGREEN);
+
+		if (i > 0)
+		{
+			Piece* p = body[i].p;
+			Color old = p->color;
+			p->color = (secondsForAIRemaining > 0 ? (Color{ 61, 64, 103, 255 }) : DARKGREEN);
+			p->Draw();
+			p->color = old;
+		}
+
+		body[i].Draw();
 	}
 
 	if (!debugEnabled)
