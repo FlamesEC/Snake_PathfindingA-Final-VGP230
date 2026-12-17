@@ -18,13 +18,13 @@
 using namespace std;
 
 #define TILE_SIZE 64
-#define TILES_PER_SECOND 4.0f
+#define TILES_PER_SECOND 6.0f
 
 #define TILE_DEBUG_BLEED 4
 #define TILE_DEBUG_TEXT_SIZE (TILE_SIZE / 4)
 
 #define BORDER_SIZE 4
-#define PLAYER_BORDER_SIZE (3 * (TILE_SIZE / 64))
+#define PLAYER_BORDER_SIZE (0 * (TILE_SIZE / 64))
 
 #define HOTZONE_TILE_LENGTH 5
 #define HOTZONE_AMOUNT 2
