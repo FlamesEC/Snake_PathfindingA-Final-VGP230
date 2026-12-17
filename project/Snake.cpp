@@ -275,6 +275,8 @@ void Snake::Update()
 
 void Snake::OuterUpdate()
 {
+	Color outlineColor = (secondsForAIRemaining <= 0 ? GREEN : BOBBY_BLUE);
+
 	DrawRectangleLinesEx(
 		Rectangle{
 			WINDOW_SIZE_X / 2 - (gameScreenWidth / 2) - BORDER_SIZE + min.x - BORDER_SIZE * 4,
@@ -282,7 +284,7 @@ void Snake::OuterUpdate()
 			gameScreenWidth + (BORDER_SIZE * 2) - min.x * 2 + BORDER_SIZE * 8,
 			gameScreenHeight + (BORDER_SIZE * 2) - min.y * 2 + BORDER_SIZE * 8 },
 		BORDER_SIZE,
-		(secondsForAIRemaining <= 0 ? GREEN : BOBBY_BLUE));
+		outlineColor);
 
 	DrawRectangleLinesEx(
 		Rectangle{ 
@@ -300,7 +302,7 @@ void Snake::OuterUpdate()
 			gameScreenWidth + (BORDER_SIZE * 2) - min.x * 2 + BORDER_SIZE * 4,
 			gameScreenHeight + (BORDER_SIZE * 2) - min.y * 2 + BORDER_SIZE * 4},
 		BORDER_SIZE,
-		(secondsForAIRemaining <= 0 ? GREEN : BOBBY_BLUE));
+		outlineColor);
 
 	DrawRectangleLinesEx(
 		Rectangle{
@@ -309,7 +311,7 @@ void Snake::OuterUpdate()
 			gameScreenWidth + (BORDER_SIZE * 2) - min.x * 2 + BORDER_SIZE * 2,
 			gameScreenHeight + (BORDER_SIZE * 2) - min.y * 2 + BORDER_SIZE * 2},
 		BORDER_SIZE,
-		(secondsForAIRemaining <= 0 ? GREEN : BOBBY_BLUE));
+		outlineColor);
 
 	DrawRectangleLinesEx(
 		Rectangle{
@@ -324,9 +326,9 @@ void Snake::OuterUpdate()
 	float y = WINDOW_SIZE_Y / 2 + (gameScreenHeight / 2) - (SCORE_HEIGHT / 2);
 
 	DrawRectangle(x, y, SCORE_WIDTH, SCORE_HEIGHT, BLACK);
-	DrawRectangleLinesEx(Rectangle{ x, y, SCORE_WIDTH, SCORE_HEIGHT }, BORDER_SIZE * 3, BOBBY_BLUE);
+	DrawRectangleLinesEx(Rectangle{ x, y, SCORE_WIDTH, SCORE_HEIGHT }, BORDER_SIZE * 3, outlineColor);
 	DrawRectangleLinesEx(Rectangle{ x, y, SCORE_WIDTH, SCORE_HEIGHT }, BORDER_SIZE * 2, BLACK);
-	DrawRectangleLinesEx(Rectangle{ x, y, SCORE_WIDTH, SCORE_HEIGHT }, BORDER_SIZE, BOBBY_BLUE);
+	DrawRectangleLinesEx(Rectangle{ x, y, SCORE_WIDTH, SCORE_HEIGHT }, BORDER_SIZE, outlineColor);
 
 	string score = std::to_string(body.size() - 1);
 	DrawText(score.c_str(), x + (SCORE_WIDTH / 2) - (MeasureText(score.c_str(), 48) / 2), y + (SCORE_HEIGHT / 2) - (24), 48, RED);
